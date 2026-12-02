@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-labelledby="title">
+  <title id="title">设备上、下边缘距左侧 80% 的两个锚点</title>
+  <rect width="640" height="260" rx="12" fill="#101d2a"/>
+  <g stroke-width="2" fill="none">
+    <rect x="60" y="85" width="400" height="100" rx="8" stroke="#7594a8" fill="#1c3444"/>
+    <path d="M60 69v-12m0 6h320m0 -6v12" stroke="#7bd6be"/>
+    <path d="M380 75v123" stroke="#7bd6be" stroke-dasharray="4 5"/>
+    <path d="M60 204v12m0 -6h400m0 -6v12" stroke="#9cb0bd"/>
+    <path d="M389 85h74m-74 100h74" stroke="#7bd6be"/>
+  </g>
+  <g fill="#7bd6be"><circle cx="380" cy="85" r="6"/><circle cx="380" cy="185" r="6"/></g>
+  <g fill="#f4fafc" font-family="sans-serif" font-size="18">
+    <text x="220" y="47" text-anchor="middle">160 px（80%）</text>
+    <text x="260" y="241" text-anchor="middle">设备宽 200 px</text>
+    <text x="475" y="91">进水口 inlet</text><text x="475" y="191">出水口 outlet</text>
+  </g>
+</svg>

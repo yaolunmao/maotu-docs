@@ -1,0 +1,4455 @@
+{
+  "canvasCfg": {
+    "width": 1920,
+    "height": 1080,
+    "scale": 1,
+    "color": "#020b18",
+    "img": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221920%22%20height%3D%221080%22%20viewBox%3D%220%200%201920%201080%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3Cpattern%20id%3D%22grid%22%20width%3D%2240%22%20height%3D%2240%22%20patternUnits%3D%22userSpaceOnUse%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M40%200%20H0%20V40%22%20fill%3D%22none%22%20stroke%3D%22%231aa3ff%22%20stroke-opacity%3D%220.07%22%20stroke-width%3D%221%22%2F%3E%0A%20%20%20%20%3C%2Fpattern%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22glow%22%20cx%3D%220.5%22%20cy%3D%220.45%22%20r%3D%220.6%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230b4a86%22%20stop-opacity%3D%220.55%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230b4a86%22%20stop-opacity%3D%220%22%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22vignette%22%20cx%3D%220.5%22%20cy%3D%220.5%22%20r%3D%220.75%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220.6%22%20stop-color%3D%22%23000000%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000000%22%20stop-opacity%3D%220.65%22%2F%3E%0A%20%20%20%20%3C%2FradialGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221920%22%20height%3D%221080%22%20fill%3D%22%23020b18%22%2F%3E%0A%20%20%3Crect%20width%3D%221920%22%20height%3D%221080%22%20fill%3D%22url%28%23glow%29%22%2F%3E%0A%20%20%3Crect%20width%3D%221920%22%20height%3D%221080%22%20fill%3D%22url%28%23grid%29%22%2F%3E%0A%20%20%3Crect%20width%3D%221920%22%20height%3D%221080%22%20fill%3D%22url%28%23vignette%29%22%2F%3E%0A%3C%2Fsvg%3E",
+    "guide": true,
+    "adsorp": true,
+    "adsorp_diff": 5,
+    "transform_origin": {
+      "x": 0,
+      "y": 0
+    },
+    "drag_offset": {
+      "x": 0,
+      "y": 0
+    },
+    "bg_size": "100% 100%",
+    "bg_repeat": "no-repeat"
+  },
+  "gridCfg": {
+    "enabled": false,
+    "align": true,
+    "size": 10
+  },
+  "json": [
+    {
+      "id": "header",
+      "title": "科技标题栏",
+      "type": "vue",
+      "tag": "mt-tech-header",
+      "binfo": {
+        "left": 0,
+        "top": 0,
+        "width": 1920,
+        "height": 96,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": true,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "示范水厂 · 二级泵房智慧监控平台"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "system-state",
+      "title": "状态指示牌",
+      "type": "vue",
+      "tag": "mt-status-badge",
+      "binfo": {
+        "left": 30,
+        "top": 62,
+        "width": 244,
+        "height": 32,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "label": "自动控制",
+        "level": "run",
+        "statusText": "运行正常"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "clock",
+      "title": "当前时间",
+      "type": "vue",
+      "tag": "now-time-vue",
+      "binfo": {
+        "left": 1690,
+        "top": 58,
+        "width": 220,
+        "height": 44,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "fontFamily": "Microsoft YaHei",
+        "fontColor": "#8ec5e6",
+        "dateSize": 12,
+        "weekSize": 12,
+        "timeSize": 18
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "kpi-panel",
+      "title": "科技面板",
+      "type": "vue",
+      "tag": "mt-tech-panel",
+      "binfo": {
+        "left": 24,
+        "top": 110,
+        "width": 420,
+        "height": 450,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": true,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "关键指标"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "kpi-total",
+      "title": "数字翻牌器",
+      "type": "vue",
+      "tag": "mt-digital-flop",
+      "binfo": {
+        "left": 40,
+        "top": 157,
+        "width": 388,
+        "height": 94,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "今日累计供水量",
+        "unit": "m³",
+        "minDigits": 6,
+        "value": 18650
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "kpi-pressure",
+      "title": "mt-gauge-chart",
+      "type": "vue",
+      "tag": "mt-gauge-chart",
+      "binfo": {
+        "left": 43,
+        "top": 262,
+        "width": 182,
+        "height": 183,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "出厂母管压力",
+        "min": 0,
+        "max": 1,
+        "decimals": 2,
+        "unit": "MPa",
+        "warnThreshold": 0.5,
+        "dangerThreshold": 0.6,
+        "value": 0.45
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "kpi-flow",
+      "title": "指标卡",
+      "type": "vue",
+      "tag": "mt-kpi-card",
+      "binfo": {
+        "left": 240,
+        "top": 268,
+        "width": 188,
+        "height": 79,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "出水流量",
+        "value": 2262,
+        "decimals": 0,
+        "unit": "m³/h",
+        "accent": "#00e5ff"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "kpi-level",
+      "title": "指标卡",
+      "type": "vue",
+      "tag": "mt-kpi-card",
+      "binfo": {
+        "left": 240,
+        "top": 358,
+        "width": 188,
+        "height": 79,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "清水池液位",
+        "value": 68,
+        "decimals": 0,
+        "unit": "%",
+        "accent": "#3dffb0"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "kpi-turbidity",
+      "title": "指标卡",
+      "type": "vue",
+      "tag": "mt-kpi-card",
+      "binfo": {
+        "left": 40,
+        "top": 449,
+        "width": 188,
+        "height": 89,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "出水浊度",
+        "value": 0.12,
+        "decimals": 2,
+        "unit": "NTU",
+        "accent": "#9aaeff"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "kpi-chlorine",
+      "title": "指标卡",
+      "type": "vue",
+      "tag": "mt-kpi-card",
+      "binfo": {
+        "left": 240,
+        "top": 449,
+        "width": 188,
+        "height": 89,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "出厂余氯",
+        "value": 0.45,
+        "decimals": 2,
+        "unit": "mg/L",
+        "accent": "#55d9bb"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "trend-panel",
+      "title": "科技面板",
+      "type": "vue",
+      "tag": "mt-tech-panel",
+      "binfo": {
+        "left": 24,
+        "top": 580,
+        "width": 420,
+        "height": 476,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": true,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "流量 / 压力趋势"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "trend-flow",
+      "title": "出水流量",
+      "type": "vue",
+      "tag": "mt-trend-chart",
+      "binfo": {
+        "left": 40,
+        "top": 628,
+        "width": 388,
+        "height": 202,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "textColor": "#8ec5e6",
+        "gridColor": "rgba(29,111,163,0.25)",
+        "backgroundColor": "transparent",
+        "showLegend": false,
+        "axisName": "出水流量",
+        "unit": "m³/h",
+        "axisMin": 0,
+        "axisMax": 3000,
+        "palette": [
+          "#00E5FF"
+        ],
+        "smooth": true,
+        "showArea": true,
+        "autoTooltip": true,
+        "tooltipInterval": 3,
+        "categories": [
+          "22:21:20",
+          "22:21:21",
+          "22:21:22",
+          "22:21:23",
+          "22:21:24",
+          "22:21:25",
+          "22:21:26",
+          "22:21:27",
+          "22:21:28",
+          "22:21:29",
+          "22:21:30",
+          "22:21:31",
+          "22:21:32",
+          "22:21:33",
+          "22:21:34",
+          "22:21:35",
+          "22:21:36",
+          "22:21:37",
+          "22:21:38",
+          "22:21:39",
+          "22:21:40",
+          "22:21:41",
+          "22:21:42",
+          "22:21:43",
+          "22:21:44",
+          "22:21:45",
+          "22:21:46",
+          "22:21:47",
+          "22:21:48",
+          "22:21:49"
+        ],
+        "series": [
+          {
+            "name": "出水流量",
+            "data": [
+              2287,
+              2307,
+              2319,
+              2323,
+              2320,
+              2312,
+              2301,
+              2289,
+              2278,
+              2267,
+              2256,
+              2245,
+              2233,
+              2221,
+              2211,
+              2204,
+              2201,
+              2206,
+              2220,
+              2241,
+              2267,
+              2296,
+              2323,
+              2343,
+              2352,
+              2349,
+              2333,
+              2306,
+              2272,
+              2236
+            ]
+          }
+        ]
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "trend-pressure",
+      "title": "出厂压力",
+      "type": "vue",
+      "tag": "mt-trend-chart",
+      "binfo": {
+        "left": 40,
+        "top": 838,
+        "width": 388,
+        "height": 202,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "textColor": "#8ec5e6",
+        "gridColor": "rgba(29,111,163,0.25)",
+        "backgroundColor": "transparent",
+        "showLegend": false,
+        "axisName": "出厂压力",
+        "unit": "MPa",
+        "axisMin": 0,
+        "axisMax": 1,
+        "palette": [
+          "#2F8CFF"
+        ],
+        "smooth": true,
+        "showArea": true,
+        "autoTooltip": true,
+        "tooltipInterval": 3,
+        "categories": [
+          "22:21:20",
+          "22:21:21",
+          "22:21:22",
+          "22:21:23",
+          "22:21:24",
+          "22:21:25",
+          "22:21:26",
+          "22:21:27",
+          "22:21:28",
+          "22:21:29",
+          "22:21:30",
+          "22:21:31",
+          "22:21:32",
+          "22:21:33",
+          "22:21:34",
+          "22:21:35",
+          "22:21:36",
+          "22:21:37",
+          "22:21:38",
+          "22:21:39",
+          "22:21:40",
+          "22:21:41",
+          "22:21:42",
+          "22:21:43",
+          "22:21:44",
+          "22:21:45",
+          "22:21:46",
+          "22:21:47",
+          "22:21:48",
+          "22:21:49"
+        ],
+        "series": [
+          {
+            "name": "出厂压力",
+            "data": [
+              0.45,
+              0.452,
+              0.454,
+              0.455,
+              0.457,
+              0.458,
+              0.458,
+              0.458,
+              0.457,
+              0.456,
+              0.455,
+              0.453,
+              0.451,
+              0.449,
+              0.447,
+              0.445,
+              0.444,
+              0.443,
+              0.442,
+              0.442,
+              0.442,
+              0.443,
+              0.444,
+              0.446,
+              0.448,
+              0.45,
+              0.452,
+              0.454,
+              0.455,
+              0.457
+            ]
+          }
+        ]
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "process-panel",
+      "title": "科技面板",
+      "type": "vue",
+      "tag": "mt-tech-panel",
+      "binfo": {
+        "left": 464,
+        "top": 110,
+        "width": 992,
+        "height": 660,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": true,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "制水与送水工艺"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "legend-run",
+      "title": "状态指示牌",
+      "type": "vue",
+      "tag": "mt-status-badge",
+      "binfo": {
+        "left": 1177,
+        "top": 119,
+        "width": 78,
+        "height": 25,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "level": "run",
+        "statusText": "运行",
+        "label": "",
+        "pulse": false
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "legend-standby",
+      "title": "状态指示牌",
+      "type": "vue",
+      "tag": "mt-status-badge",
+      "binfo": {
+        "left": 1265,
+        "top": 119,
+        "width": 78,
+        "height": 25,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "level": "standby",
+        "statusText": "备用",
+        "label": "",
+        "pulse": false
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "legend-fault",
+      "title": "状态指示牌",
+      "type": "vue",
+      "tag": "mt-status-badge",
+      "binfo": {
+        "left": 1353,
+        "top": 119,
+        "width": 78,
+        "height": 25,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "level": "fault",
+        "statusText": "故障",
+        "label": "",
+        "pulse": false
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "process-frame",
+      "title": "四角装饰框",
+      "type": "vue",
+      "tag": "mt-corner-ornament",
+      "binfo": {
+        "left": 480,
+        "top": 158,
+        "width": 960,
+        "height": 596,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": true,
+      "active": false,
+      "hide": false,
+      "props": {
+        "cornerSize": 20,
+        "accent": "#387593",
+        "glow": false
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "stage-treatment",
+      "title": "科技分隔条",
+      "type": "vue",
+      "tag": "mt-tech-divider",
+      "binfo": {
+        "left": 492,
+        "top": 172,
+        "width": 280,
+        "height": 30,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "预处理与投加",
+        "accent": "#85cadc"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "stage-pumping",
+      "title": "科技分隔条",
+      "type": "vue",
+      "tag": "mt-tech-divider",
+      "binfo": {
+        "left": 790,
+        "top": 172,
+        "width": 294,
+        "height": 30,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "二级变频泵房",
+        "accent": "#85cadc"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "stage-delivery",
+      "title": "科技分隔条",
+      "type": "vue",
+      "tag": "mt-tech-divider",
+      "binfo": {
+        "left": 1100,
+        "top": 172,
+        "width": 328,
+        "height": 30,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "消毒与出厂计量",
+        "accent": "#85cadc"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "sand-filter",
+      "title": "石英砂滤罐",
+      "label": {
+        "color": "#8ec5e6",
+        "font_size": 14,
+        "offset": 6,
+        "text": "石英砂滤罐",
+        "position": "top"
+      },
+      "type": "custom-svg",
+      "tag": "device-sand-filter",
+      "binfo": {
+        "left": 520,
+        "top": 365,
+        "width": 90,
+        "height": 132,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "mode": "filter",
+        "dp": 35
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-sand-filter",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": [
+        {
+          "type": "in",
+          "position": "leftTop",
+          "offset": {
+            "x": {
+              "value": 0,
+              "unit": "%"
+            },
+            "y": {
+              "value": 25,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "type": "out",
+          "position": "leftTop",
+          "offset": {
+            "x": {
+              "value": 100,
+              "unit": "%"
+            },
+            "y": {
+              "value": 75,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "type": "backwash",
+          "position": "leftTop",
+          "offset": {
+            "x": {
+              "value": 50,
+              "unit": "%"
+            },
+            "y": {
+              "value": 100,
+              "unit": "%"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pipe-raw",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 486,
+        "top": 398,
+        "width": 34,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 34,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": null,
+          "end": {
+            "type": "in",
+            "id": "sand-filter"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "raw-label",
+      "title": "文字",
+      "type": "vue",
+      "tag": "text-vue",
+      "binfo": {
+        "left": 488,
+        "top": 370,
+        "width": 38,
+        "height": 21,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "text": "原水",
+        "fontSize": 13,
+        "fill": "#8ec5e6",
+        "fontFamily": "Microsoft YaHei"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-wash",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 565,
+        "top": 497,
+        "width": 0,
+        "height": 58,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 5,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "empty",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 58
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "backwash",
+            "id": "sand-filter"
+          },
+          "end": null
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "wash-label",
+      "title": "文字",
+      "type": "vue",
+      "tag": "text-vue",
+      "binfo": {
+        "left": 530,
+        "top": 563,
+        "width": 100,
+        "height": 22,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "text": "反洗排水",
+        "fontSize": 14,
+        "fill": "#8ec5e6",
+        "fontFamily": "Microsoft YaHei"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "dosing-tank",
+      "title": "加药搅拌罐",
+      "label": {
+        "color": "#8ec5e6",
+        "font_size": 14,
+        "offset": 6,
+        "text": "加药搅拌罐",
+        "position": "bottom"
+      },
+      "type": "custom-svg",
+      "tag": "device-dosing-tank",
+      "binfo": {
+        "left": 504,
+        "top": 215,
+        "width": 66,
+        "height": 90,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "mixing": true
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-dosing-tank",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": [
+        {
+          "type": "in",
+          "position": "leftTop",
+          "offset": {
+            "x": {
+              "value": 0,
+              "unit": "%"
+            },
+            "y": {
+              "value": 80,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "type": "out",
+          "position": "leftTop",
+          "offset": {
+            "x": {
+              "value": 100,
+              "unit": "%"
+            },
+            "y": {
+              "value": 80,
+              "unit": "%"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "metering-pump",
+      "title": "隔膜计量泵",
+      "label": {
+        "color": "#8ec5e6",
+        "font_size": 14,
+        "offset": 6,
+        "text": "隔膜计量泵",
+        "position": "bottom"
+      },
+      "type": "custom-svg",
+      "tag": "device-metering-pump",
+      "binfo": {
+        "left": 594,
+        "top": 255.5,
+        "width": 75,
+        "height": 63,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "status": "run",
+        "flowRate": 28.5
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-metering-pump",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "tank",
+      "title": "清水池",
+      "label": {
+        "color": "#8ec5e6",
+        "font_size": 14,
+        "offset": 6,
+        "text": "清水池",
+        "position": "bottom"
+      },
+      "type": "custom-svg",
+      "tag": "device-tank",
+      "binfo": {
+        "left": 718,
+        "top": 405,
+        "width": 60,
+        "height": 118,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "level": 68,
+        "alarm": false
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-tank",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "pipe-dose",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 570,
+        "top": 287,
+        "width": 24,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 5,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 24,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "out",
+            "id": "dosing-tank"
+          },
+          "end": {
+            "type": "lc",
+            "id": "metering-pump"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-inject",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 669,
+        "top": 287,
+        "width": 25,
+        "height": 177,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 5,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 25,
+            "y": 0
+          },
+          {
+            "x": 25,
+            "y": 177
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "rc",
+            "id": "metering-pump"
+          },
+          "end": null
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-filter",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 610,
+        "top": 464,
+        "width": 108,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 108,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "out",
+            "id": "sand-filter"
+          },
+          "end": {
+            "type": "lc",
+            "id": "tank"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "inject-label",
+      "title": "文字",
+      "type": "vue",
+      "tag": "text-vue",
+      "binfo": {
+        "left": 638,
+        "top": 434,
+        "width": 52,
+        "height": 21,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "text": "投加点",
+        "fontSize": 13,
+        "fill": "#8ec5e6",
+        "fontFamily": "Microsoft YaHei"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "j-in",
+      "title": "进水分水四通",
+      "type": "custom-svg",
+      "tag": "device-junction",
+      "binfo": {
+        "left": 791,
+        "top": 455,
+        "width": 18,
+        "height": 18,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {},
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "j-out",
+      "title": "出水汇水四通",
+      "type": "custom-svg",
+      "tag": "device-junction",
+      "binfo": {
+        "left": 1077,
+        "top": 455,
+        "width": 18,
+        "height": 18,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {},
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-tank",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 778,
+        "top": 464,
+        "width": 13,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 13,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "rc",
+            "id": "tank"
+          },
+          "end": {
+            "type": "lc",
+            "id": "j-in"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "valve-in-1",
+      "title": "1# 进水阀",
+      "type": "custom-svg",
+      "tag": "device-valve",
+      "binfo": {
+        "left": 826,
+        "top": 295,
+        "width": 60,
+        "height": 30,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "open": true
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-valve-in-1",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": [
+        {
+          "type": "in",
+          "position": "leftTop",
+          "offset": {
+            "x": {
+              "value": 0,
+              "unit": "%"
+            },
+            "y": {
+              "value": 66.66666666666666,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "type": "out",
+          "position": "leftTop",
+          "offset": {
+            "x": {
+              "value": 100,
+              "unit": "%"
+            },
+            "y": {
+              "value": 66.66666666666666,
+              "unit": "%"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pump-1",
+      "title": "1# 泵",
+      "label": {
+        "color": "#8ec5e6",
+        "font_size": 14,
+        "offset": 6,
+        "text": "1# 泵 · P-101",
+        "position": "bottom"
+      },
+      "type": "custom-svg",
+      "tag": "device-pump",
+      "binfo": {
+        "left": 904,
+        "top": 285,
+        "width": 90,
+        "height": 60,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "freq": 45,
+        "status": "run"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-pump-1",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true,
+            "fault_attrs": [
+              {
+                "id": "fault-pump-1-pump-1-status-level",
+                "target_id": "pump-1-status",
+                "target_attr": "props.level.val",
+                "target_value": "fault"
+              },
+              {
+                "id": "fault-pump-1-pump-1-status-statusText",
+                "target_id": "pump-1-status",
+                "target_attr": "props.statusText.val",
+                "target_value": "故障"
+              },
+              {
+                "id": "fault-pump-1-pipe-1-a-flow_state",
+                "target_id": "pipe-1-a",
+                "target_attr": "props.flow_state.val",
+                "target_value": "empty"
+              },
+              {
+                "id": "fault-pump-1-pipe-1-d-flow_state",
+                "target_id": "pipe-1-d",
+                "target_attr": "props.flow_state.val",
+                "target_value": "empty"
+              }
+            ],
+            "recover_attrs": [
+              {
+                "id": "recover-pump-1-pump-1-status-level",
+                "target_id": "pump-1-status",
+                "target_attr": "props.level.val",
+                "target_value": "run"
+              },
+              {
+                "id": "recover-pump-1-pump-1-status-statusText",
+                "target_id": "pump-1-status",
+                "target_attr": "props.statusText.val",
+                "target_value": "运行"
+              },
+              {
+                "id": "recover-pump-1-pipe-1-a-flow_state",
+                "target_id": "pipe-1-a",
+                "target_attr": "props.flow_state.val",
+                "target_value": "flow"
+              },
+              {
+                "id": "recover-pump-1-pipe-1-d-flow_state",
+                "target_id": "pipe-1-d",
+                "target_attr": "props.flow_state.val",
+                "target_value": "flow"
+              }
+            ]
+          }
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "valve-out-1",
+      "title": "1# 止回阀",
+      "type": "custom-svg",
+      "tag": "device-check-valve",
+      "binfo": {
+        "left": 1004,
+        "top": 297,
+        "width": 57.6,
+        "height": 36,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "flowing": true
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-valve-out-1",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "pipe-1-a",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 800,
+        "top": 315,
+        "width": 26,
+        "height": 140,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 140
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 26,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "tc",
+            "id": "j-in"
+          },
+          "end": {
+            "type": "in",
+            "id": "valve-in-1"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-1-b",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 886,
+        "top": 315,
+        "width": 18,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 18,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "out",
+            "id": "valve-in-1"
+          },
+          "end": {
+            "type": "lc",
+            "id": "pump-1"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-1-c",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 994,
+        "top": 315,
+        "width": 10,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 10,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "rc",
+            "id": "pump-1"
+          },
+          "end": {
+            "type": "lc",
+            "id": "valve-out-1"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-1-d",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 1061.6,
+        "top": 315,
+        "width": 24.40000000000009,
+        "height": 140,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 24.40000000000009,
+            "y": 0
+          },
+          {
+            "x": 24.40000000000009,
+            "y": 140
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "rc",
+            "id": "valve-out-1"
+          },
+          "end": {
+            "type": "tc",
+            "id": "j-out"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "valve-in-2",
+      "title": "2# 进水阀",
+      "type": "custom-svg",
+      "tag": "device-valve",
+      "binfo": {
+        "left": 826,
+        "top": 444,
+        "width": 60,
+        "height": 30,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "open": true
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-valve-in-2",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": [
+        {
+          "type": "in",
+          "position": "leftTop",
+          "offset": {
+            "x": {
+              "value": 0,
+              "unit": "%"
+            },
+            "y": {
+              "value": 66.66666666666666,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "type": "out",
+          "position": "leftTop",
+          "offset": {
+            "x": {
+              "value": 100,
+              "unit": "%"
+            },
+            "y": {
+              "value": 66.66666666666666,
+              "unit": "%"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pump-2",
+      "title": "2# 泵",
+      "label": {
+        "color": "#8ec5e6",
+        "font_size": 14,
+        "offset": 6,
+        "text": "2# 泵 · P-102",
+        "position": "bottom"
+      },
+      "type": "custom-svg",
+      "tag": "device-pump",
+      "binfo": {
+        "left": 904,
+        "top": 434,
+        "width": 90,
+        "height": 60,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "freq": 42,
+        "status": "run"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-pump-2",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true,
+            "fault_attrs": [
+              {
+                "id": "fault-pump-2-pump-2-status-level",
+                "target_id": "pump-2-status",
+                "target_attr": "props.level.val",
+                "target_value": "fault"
+              },
+              {
+                "id": "fault-pump-2-pump-2-status-statusText",
+                "target_id": "pump-2-status",
+                "target_attr": "props.statusText.val",
+                "target_value": "故障"
+              },
+              {
+                "id": "fault-pump-2-pipe-2-a-flow_state",
+                "target_id": "pipe-2-a",
+                "target_attr": "props.flow_state.val",
+                "target_value": "empty"
+              },
+              {
+                "id": "fault-pump-2-pipe-2-d-flow_state",
+                "target_id": "pipe-2-d",
+                "target_attr": "props.flow_state.val",
+                "target_value": "empty"
+              }
+            ],
+            "recover_attrs": [
+              {
+                "id": "recover-pump-2-pump-2-status-level",
+                "target_id": "pump-2-status",
+                "target_attr": "props.level.val",
+                "target_value": "run"
+              },
+              {
+                "id": "recover-pump-2-pump-2-status-statusText",
+                "target_id": "pump-2-status",
+                "target_attr": "props.statusText.val",
+                "target_value": "运行"
+              },
+              {
+                "id": "recover-pump-2-pipe-2-a-flow_state",
+                "target_id": "pipe-2-a",
+                "target_attr": "props.flow_state.val",
+                "target_value": "flow"
+              },
+              {
+                "id": "recover-pump-2-pipe-2-d-flow_state",
+                "target_id": "pipe-2-d",
+                "target_attr": "props.flow_state.val",
+                "target_value": "flow"
+              }
+            ]
+          }
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "valve-out-2",
+      "title": "2# 止回阀",
+      "type": "custom-svg",
+      "tag": "device-check-valve",
+      "binfo": {
+        "left": 1004,
+        "top": 446,
+        "width": 57.6,
+        "height": 36,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "flowing": true
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-valve-out-2",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "pipe-2-a",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 809,
+        "top": 464,
+        "width": 17,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 17,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "rc",
+            "id": "j-in"
+          },
+          "end": {
+            "type": "in",
+            "id": "valve-in-2"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-2-b",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 886,
+        "top": 464,
+        "width": 18,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 18,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "out",
+            "id": "valve-in-2"
+          },
+          "end": {
+            "type": "lc",
+            "id": "pump-2"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-2-c",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 994,
+        "top": 464,
+        "width": 10,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 10,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "rc",
+            "id": "pump-2"
+          },
+          "end": {
+            "type": "lc",
+            "id": "valve-out-2"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-2-d",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 1061.6,
+        "top": 464,
+        "width": 15.400000000000091,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 15.400000000000091,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "rc",
+            "id": "valve-out-2"
+          },
+          "end": {
+            "type": "lc",
+            "id": "j-out"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "valve-in-3",
+      "title": "3# 进水阀",
+      "type": "custom-svg",
+      "tag": "device-valve",
+      "binfo": {
+        "left": 826,
+        "top": 576,
+        "width": 60,
+        "height": 30,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "open": false
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-valve-in-3",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": [
+        {
+          "type": "in",
+          "position": "leftTop",
+          "offset": {
+            "x": {
+              "value": 0,
+              "unit": "%"
+            },
+            "y": {
+              "value": 66.66666666666666,
+              "unit": "%"
+            }
+          }
+        },
+        {
+          "type": "out",
+          "position": "leftTop",
+          "offset": {
+            "x": {
+              "value": 100,
+              "unit": "%"
+            },
+            "y": {
+              "value": 66.66666666666666,
+              "unit": "%"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pump-3",
+      "title": "3# 泵",
+      "label": {
+        "color": "#8ec5e6",
+        "font_size": 14,
+        "offset": 6,
+        "text": "3# 泵 · P-103",
+        "position": "bottom"
+      },
+      "type": "custom-svg",
+      "tag": "device-pump",
+      "binfo": {
+        "left": 904,
+        "top": 566,
+        "width": 90,
+        "height": 60,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "freq": 0,
+        "status": "stop"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-pump-3",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true,
+            "fault_attrs": [
+              {
+                "id": "fault-pump-3-pump-3-status-level",
+                "target_id": "pump-3-status",
+                "target_attr": "props.level.val",
+                "target_value": "fault"
+              },
+              {
+                "id": "fault-pump-3-pump-3-status-statusText",
+                "target_id": "pump-3-status",
+                "target_attr": "props.statusText.val",
+                "target_value": "故障"
+              },
+              {
+                "id": "fault-pump-3-pipe-3-a-flow_state",
+                "target_id": "pipe-3-a",
+                "target_attr": "props.flow_state.val",
+                "target_value": "empty"
+              },
+              {
+                "id": "fault-pump-3-pipe-3-d-flow_state",
+                "target_id": "pipe-3-d",
+                "target_attr": "props.flow_state.val",
+                "target_value": "empty"
+              }
+            ],
+            "recover_attrs": [
+              {
+                "id": "recover-pump-3-pump-3-status-level",
+                "target_id": "pump-3-status",
+                "target_attr": "props.level.val",
+                "target_value": "standby"
+              },
+              {
+                "id": "recover-pump-3-pump-3-status-statusText",
+                "target_id": "pump-3-status",
+                "target_attr": "props.statusText.val",
+                "target_value": "备用"
+              },
+              {
+                "id": "recover-pump-3-pipe-3-a-flow_state",
+                "target_id": "pipe-3-a",
+                "target_attr": "props.flow_state.val",
+                "target_value": "empty"
+              },
+              {
+                "id": "recover-pump-3-pipe-3-d-flow_state",
+                "target_id": "pipe-3-d",
+                "target_attr": "props.flow_state.val",
+                "target_value": "empty"
+              }
+            ]
+          }
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "valve-out-3",
+      "title": "3# 止回阀",
+      "type": "custom-svg",
+      "tag": "device-check-valve",
+      "binfo": {
+        "left": 1004,
+        "top": 578,
+        "width": 57.6,
+        "height": 36,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "flowing": false
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-valve-out-3",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "pipe-3-a",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 800,
+        "top": 473,
+        "width": 26,
+        "height": 123,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "empty",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 123
+          },
+          {
+            "x": 26,
+            "y": 123
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "bc",
+            "id": "j-in"
+          },
+          "end": {
+            "type": "in",
+            "id": "valve-in-3"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-3-b",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 886,
+        "top": 596,
+        "width": 18,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "empty",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 18,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "out",
+            "id": "valve-in-3"
+          },
+          "end": {
+            "type": "lc",
+            "id": "pump-3"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-3-c",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 994,
+        "top": 596,
+        "width": 10,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "empty",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 10,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "rc",
+            "id": "pump-3"
+          },
+          "end": {
+            "type": "lc",
+            "id": "valve-out-3"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-3-d",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 1061.6,
+        "top": 473,
+        "width": 24.40000000000009,
+        "height": 123,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "empty",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 123
+          },
+          {
+            "x": 24.40000000000009,
+            "y": 123
+          },
+          {
+            "x": 24.40000000000009,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "rc",
+            "id": "valve-out-3"
+          },
+          "end": {
+            "type": "bc",
+            "id": "j-out"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "in-label",
+      "title": "文字",
+      "type": "vue",
+      "tag": "text-vue",
+      "binfo": {
+        "left": 831,
+        "top": 248,
+        "width": 75,
+        "height": 21,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "text": "进水阀",
+        "fontSize": 14,
+        "fill": "#8ec5e6",
+        "fontFamily": "Microsoft YaHei"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-label",
+      "title": "文字",
+      "type": "vue",
+      "tag": "text-vue",
+      "binfo": {
+        "left": 922,
+        "top": 248,
+        "width": 65,
+        "height": 21,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "text": "离心泵",
+        "fontSize": 14,
+        "fill": "#8ec5e6",
+        "fontFamily": "Microsoft YaHei"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "check-label",
+      "title": "文字",
+      "type": "vue",
+      "tag": "text-vue",
+      "binfo": {
+        "left": 1012,
+        "top": 248,
+        "width": 66,
+        "height": 21,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "text": "止回阀",
+        "fontSize": 14,
+        "fill": "#8ec5e6",
+        "fontFamily": "Microsoft YaHei"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "uv",
+      "title": "紫外线消毒器",
+      "label": {
+        "color": "#8ec5e6",
+        "font_size": 14,
+        "offset": 6,
+        "text": "紫外线消毒器",
+        "position": "bottom"
+      },
+      "type": "custom-svg",
+      "tag": "device-uv-sterilizer",
+      "binfo": {
+        "left": 1108,
+        "top": 433.6,
+        "width": 118,
+        "height": 60.8,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "running": true,
+        "uvIntensity": 65
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-uv",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "flowmeter",
+      "title": "电磁流量计",
+      "label": {
+        "color": "#8ec5e6",
+        "font_size": 14,
+        "offset": 6,
+        "text": "电磁流量计",
+        "position": "bottom"
+      },
+      "type": "custom-svg",
+      "tag": "device-flowmeter",
+      "binfo": {
+        "left": 1242,
+        "top": 439,
+        "width": 98,
+        "height": 50,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "value": 2262
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-flowmeter",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "analyzer",
+      "title": "在线水质监测仪",
+      "label": {
+        "color": "#8ec5e6",
+        "font_size": 14,
+        "offset": 6,
+        "text": "在线水质监测",
+        "position": "top"
+      },
+      "type": "custom-svg",
+      "tag": "device-water-analyzer",
+      "binfo": {
+        "left": 1312,
+        "top": 265,
+        "width": 88,
+        "height": 104,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "metric": "余氯",
+        "unit": "mg/L",
+        "decimals": 2,
+        "value": 0.45
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-analyzer",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "gauge",
+      "title": "压力表",
+      "label": {
+        "color": "#8ec5e6",
+        "font_size": 14,
+        "offset": 6,
+        "text": "出厂压力",
+        "position": "bottom"
+      },
+      "type": "custom-svg",
+      "tag": "device-gauge",
+      "binfo": {
+        "left": 1369,
+        "top": 533,
+        "width": 62,
+        "height": 62,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "value": 0.45
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [
+        {
+          "id": "ctrl-gauge",
+          "type": "click",
+          "action": "deviceControl",
+          "change_attr": [],
+          "custom_code": "",
+          "event_flow_ids": [],
+          "trigger_rule": {},
+          "device_control": {
+            "log_target_id": "alarm-board",
+            "sync_pipes": true,
+            "allow_fault_sim": true
+          }
+        }
+      ],
+      "ports": []
+    },
+    {
+      "id": "pipe-out-main",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 1095,
+        "top": 464,
+        "width": 13,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 13,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "rc",
+            "id": "j-out"
+          },
+          "end": {
+            "type": "lc",
+            "id": "uv"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-uv-meter",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 1226,
+        "top": 464,
+        "width": 16,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 16,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "rc",
+            "id": "uv"
+          },
+          "end": {
+            "type": "lc",
+            "id": "flowmeter"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-sample",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 1356,
+        "top": 369,
+        "width": 0,
+        "height": 95,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 4,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "still",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 95
+          },
+          {
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": null,
+          "end": {
+            "type": "bc",
+            "id": "analyzer"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-gauge",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 1400,
+        "top": 464,
+        "width": 0,
+        "height": 69,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 4,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "still",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 69
+          }
+        ],
+        "bind_anchors": {
+          "start": null,
+          "end": {
+            "type": "tc",
+            "id": "gauge"
+          }
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pipe-network",
+      "title": "管道",
+      "type": "sys-line",
+      "tag": "sys-line",
+      "binfo": {
+        "left": 1340,
+        "top": 464,
+        "width": 94,
+        "height": 0,
+        "angle": 0
+      },
+      "resize": false,
+      "rotate": false,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "type": "orthogonal",
+        "line_style": "pipe",
+        "pipe_width": 8,
+        "pipe_color": "#41617c",
+        "fluid_color": "#28c8ee",
+        "flow_state": "flow",
+        "point_position": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 94,
+            "y": 0
+          }
+        ],
+        "bind_anchors": {
+          "start": {
+            "type": "rc",
+            "id": "flowmeter"
+          },
+          "end": null
+        }
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "network-label",
+      "title": "文字",
+      "type": "vue",
+      "tag": "text-vue",
+      "binfo": {
+        "left": 1372,
+        "top": 432,
+        "width": 66,
+        "height": 21,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "text": "城市管网",
+        "fontSize": 14,
+        "fill": "#8ec5e6",
+        "fontFamily": "Microsoft YaHei"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "filter-reading",
+      "title": "横向统计条",
+      "type": "vue",
+      "tag": "mt-stat-strip",
+      "binfo": {
+        "left": 493,
+        "top": 683,
+        "width": 297,
+        "height": 51,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "滤层压差",
+        "unit": "kPa",
+        "tag": "过滤",
+        "decimals": 0,
+        "accent": "#4fd6da",
+        "value": 35
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "dose-reading",
+      "title": "横向统计条",
+      "type": "vue",
+      "tag": "mt-stat-strip",
+      "binfo": {
+        "left": 804,
+        "top": 683,
+        "width": 297,
+        "height": 51,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "投加流量",
+        "unit": "L/h",
+        "tag": "",
+        "decimals": 1,
+        "accent": "#53deb3",
+        "value": 28.5
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "uv-reading",
+      "title": "横向统计条",
+      "type": "vue",
+      "tag": "mt-stat-strip",
+      "binfo": {
+        "left": 1115,
+        "top": 683,
+        "width": 297,
+        "height": 51,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "紫外强度",
+        "unit": "W/m²",
+        "tag": "",
+        "decimals": 0,
+        "accent": "#aaa0ff",
+        "value": 65
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-panel",
+      "title": "科技面板",
+      "type": "vue",
+      "tag": "mt-tech-panel",
+      "binfo": {
+        "left": 464,
+        "top": 790,
+        "width": 992,
+        "height": 266,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": true,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "泵组运行状态"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-1-title",
+      "title": "文字",
+      "type": "vue",
+      "tag": "text-vue",
+      "binfo": {
+        "left": 488,
+        "top": 838,
+        "width": 140,
+        "height": 26,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "text": "1# 泵",
+        "fontSize": 18,
+        "fill": "#e6fbff",
+        "fontFamily": "Microsoft YaHei"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-1-status",
+      "title": "状态指示牌",
+      "type": "vue",
+      "tag": "mt-status-badge",
+      "binfo": {
+        "left": 680,
+        "top": 835,
+        "width": 104,
+        "height": 30,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "label": "",
+        "pulse": false,
+        "level": "run",
+        "statusText": "运行"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-1-freq",
+      "title": "指标卡",
+      "type": "vue",
+      "tag": "mt-kpi-card",
+      "binfo": {
+        "left": 484,
+        "top": 876,
+        "width": 146,
+        "height": 73,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "运行频率",
+        "value": 45,
+        "decimals": 1,
+        "unit": "Hz",
+        "accent": "#00E5FF"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-1-current",
+      "title": "指标卡",
+      "type": "vue",
+      "tag": "mt-kpi-card",
+      "binfo": {
+        "left": 638,
+        "top": 876,
+        "width": 146,
+        "height": 73,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "运行电流",
+        "value": 72,
+        "decimals": 1,
+        "unit": "A",
+        "accent": "#2F8CFF"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-1-load",
+      "title": "进度条",
+      "type": "vue",
+      "tag": "mt-progress-bar",
+      "binfo": {
+        "left": 484,
+        "top": 960,
+        "width": 300,
+        "height": 64,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "负载率",
+        "value": 90
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-2-title",
+      "title": "文字",
+      "type": "vue",
+      "tag": "text-vue",
+      "binfo": {
+        "left": 810,
+        "top": 838,
+        "width": 140,
+        "height": 26,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "text": "2# 泵",
+        "fontSize": 18,
+        "fill": "#e6fbff",
+        "fontFamily": "Microsoft YaHei"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-2-status",
+      "title": "状态指示牌",
+      "type": "vue",
+      "tag": "mt-status-badge",
+      "binfo": {
+        "left": 1002,
+        "top": 835,
+        "width": 104,
+        "height": 30,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "label": "",
+        "pulse": false,
+        "level": "run",
+        "statusText": "运行"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-2-freq",
+      "title": "指标卡",
+      "type": "vue",
+      "tag": "mt-kpi-card",
+      "binfo": {
+        "left": 806,
+        "top": 876,
+        "width": 146,
+        "height": 73,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "运行频率",
+        "value": 42,
+        "decimals": 1,
+        "unit": "Hz",
+        "accent": "#00E5FF"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-2-current",
+      "title": "指标卡",
+      "type": "vue",
+      "tag": "mt-kpi-card",
+      "binfo": {
+        "left": 960,
+        "top": 876,
+        "width": 146,
+        "height": 73,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "运行电流",
+        "value": 67.2,
+        "decimals": 1,
+        "unit": "A",
+        "accent": "#2F8CFF"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-2-load",
+      "title": "进度条",
+      "type": "vue",
+      "tag": "mt-progress-bar",
+      "binfo": {
+        "left": 806,
+        "top": 960,
+        "width": 300,
+        "height": 64,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "负载率",
+        "value": 84
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-3-title",
+      "title": "文字",
+      "type": "vue",
+      "tag": "text-vue",
+      "binfo": {
+        "left": 1132,
+        "top": 838,
+        "width": 140,
+        "height": 26,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "text": "3# 泵",
+        "fontSize": 18,
+        "fill": "#e6fbff",
+        "fontFamily": "Microsoft YaHei"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-3-status",
+      "title": "状态指示牌",
+      "type": "vue",
+      "tag": "mt-status-badge",
+      "binfo": {
+        "left": 1324,
+        "top": 835,
+        "width": 104,
+        "height": 30,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "label": "",
+        "pulse": false,
+        "level": "standby",
+        "statusText": "备用"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-3-freq",
+      "title": "指标卡",
+      "type": "vue",
+      "tag": "mt-kpi-card",
+      "binfo": {
+        "left": 1128,
+        "top": 876,
+        "width": 146,
+        "height": 73,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "运行频率",
+        "value": 0,
+        "decimals": 1,
+        "unit": "Hz",
+        "accent": "#00E5FF"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-3-current",
+      "title": "指标卡",
+      "type": "vue",
+      "tag": "mt-kpi-card",
+      "binfo": {
+        "left": 1282,
+        "top": 876,
+        "width": 146,
+        "height": 73,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "运行电流",
+        "value": 0,
+        "decimals": 1,
+        "unit": "A",
+        "accent": "#2F8CFF"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "pump-3-load",
+      "title": "进度条",
+      "type": "vue",
+      "tag": "mt-progress-bar",
+      "binfo": {
+        "left": 1128,
+        "top": 960,
+        "width": 300,
+        "height": 64,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "负载率",
+        "value": 0
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "alarm-panel",
+      "title": "科技面板",
+      "type": "vue",
+      "tag": "mt-tech-panel",
+      "binfo": {
+        "left": 1476,
+        "top": 110,
+        "width": 420,
+        "height": 450,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": true,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "报警与事件"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "alarm-board",
+      "title": "报警与事件",
+      "type": "vue",
+      "tag": "mt-data-table",
+      "binfo": {
+        "left": 1492,
+        "top": 164,
+        "width": 388,
+        "height": 378,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "columns": [
+          "时间",
+          "设备",
+          "事件"
+        ],
+        "rows": [
+          [
+            "22:21:49",
+            "系统",
+            "自动运行"
+          ],
+          [
+            "22:21:48",
+            "二级泵房",
+            "双泵运行"
+          ],
+          [
+            "22:21:47",
+            "出厂计量",
+            "水质正常"
+          ],
+          [
+            "22:21:46",
+            "紫外消毒器",
+            "灯组点亮"
+          ],
+          [
+            "22:21:45",
+            "计量泵",
+            "开始投加"
+          ],
+          [
+            "22:21:44",
+            "石英砂滤罐",
+            "开始过滤"
+          ],
+          [
+            "22:21:43",
+            "滤池压差计",
+            "压差波动预警复归"
+          ],
+          [
+            "22:21:42",
+            "3# 备用泵",
+            "联锁热备自检正常"
+          ],
+          [
+            "22:21:41",
+            "在线余氯仪",
+            "零点标定正常"
+          ],
+          [
+            "22:21:40",
+            "加药搅拌罐",
+            "药液液位正常"
+          ],
+          [
+            "22:21:39",
+            "出厂母管",
+            "恒压闭环运行"
+          ],
+          [
+            "22:21:38",
+            "站控 PLC",
+            "遥测轮询正常"
+          ]
+        ],
+        "rowCount": 6,
+        "autoScroll": true,
+        "intervalSec": 2,
+        "autoStatusColor": true
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "energy-panel",
+      "title": "科技面板",
+      "type": "vue",
+      "tag": "mt-tech-panel",
+      "binfo": {
+        "left": 1476,
+        "top": 580,
+        "width": 420,
+        "height": 476,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": true,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "能耗统计"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "rate-water",
+      "title": "供水达标率",
+      "type": "vue",
+      "tag": "mt-progress-ring",
+      "binfo": {
+        "left": 1492,
+        "top": 636,
+        "width": 124,
+        "height": 124,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "供水达标率",
+        "value": 97.8,
+        "progressColor": "#00E5FF",
+        "trackColor": "rgba(29,111,163,0.25)",
+        "titleColor": "#8ec5e6",
+        "backgroundColor": "transparent"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "rate-equipment",
+      "title": "设备完好率",
+      "type": "vue",
+      "tag": "mt-progress-ring",
+      "binfo": {
+        "left": 1624,
+        "top": 636,
+        "width": 124,
+        "height": 124,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "设备完好率",
+        "value": 96.2,
+        "progressColor": "#3DFFB0",
+        "trackColor": "rgba(29,111,163,0.25)",
+        "titleColor": "#8ec5e6",
+        "backgroundColor": "transparent"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "rate-energy",
+      "title": "能耗达标率",
+      "type": "vue",
+      "tag": "mt-progress-ring",
+      "binfo": {
+        "left": 1756,
+        "top": 636,
+        "width": 124,
+        "height": 124,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "title": "能耗达标率",
+        "value": 94.5,
+        "progressColor": "#FFC53D",
+        "trackColor": "rgba(29,111,163,0.25)",
+        "titleColor": "#8ec5e6",
+        "backgroundColor": "transparent"
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    },
+    {
+      "id": "energy-week",
+      "title": "近 7 日用电量",
+      "type": "vue",
+      "tag": "mt-bar-chart",
+      "binfo": {
+        "left": 1492,
+        "top": 790,
+        "width": 388,
+        "height": 250,
+        "angle": 0
+      },
+      "resize": true,
+      "rotate": true,
+      "lock": false,
+      "active": false,
+      "hide": false,
+      "props": {
+        "textColor": "#8ec5e6",
+        "gridColor": "rgba(29,111,163,0.25)",
+        "backgroundColor": "transparent",
+        "showLegend": false,
+        "axisName": "近 7 日用电量",
+        "unit": "kWh",
+        "palette": [
+          "#2F8CFF"
+        ],
+        "showLabel": true,
+        "autoTooltip": true,
+        "tooltipInterval": 2,
+        "categories": [
+          "11-26",
+          "11-27",
+          "11-28",
+          "11-29",
+          "11-30",
+          "12-01",
+          "12-02"
+        ],
+        "series": [
+          {
+            "name": "用电量",
+            "data": [
+              6970,
+              7250,
+              6690,
+              6580,
+              7130,
+              6820,
+              4103
+            ]
+          }
+        ]
+      },
+      "common_animations": {
+        "val": "",
+        "delay": "delay-0s",
+        "speed": "slow",
+        "repeat": "infinite"
+      },
+      "events": [],
+      "ports": []
+    }
+  ]
+}

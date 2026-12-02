@@ -5,6 +5,6 @@
   </div>
 </template>
 <script setup lang="ts">
-import type { IDoneJson } from '@/components/mt-edit/store/types';
+import type { IDoneJson } from 'maotu';
 const props = withDefaults(defineProps<{ mtItemJson: IDoneJson }>(), {});
 </script>

@@ -325,6 +325,7 @@ setTimeout(() => {
                 change_attr: [],
                 custom_code:
                   "$mtElMessageBox.alert('你好我是加载出来的模板,看到我代表你定义的事件已经生效！', '标题', {\n          confirmButtonText: '我明白了',\n          callback: (action) => {\n            console.log(action)\n          },\n        })",
+                event_flow_ids: [],
                 trigger_rule: {
                   value: null
                 }

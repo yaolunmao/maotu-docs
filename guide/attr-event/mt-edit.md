@@ -1,83 +1,48 @@
 # mt-edit
 
-编辑器组件
+`MtEdit` 用于设计画面，导出的 `IExportJson` 可交给 `MtPreview` 加载。
 
+## 常用属性
 
+| 属性 | 用途 | 默认值 |
+| --- | --- | --- |
+| `historyLimit` | 撤销历史上限 | `100` |
+| `useFullScreen` / `useThemeToggle` | 显示全屏与界面主题切换 | `true` |
+| `useThumbnail` | 源码演示中显示缩略图操作，npm 模式隐藏此按钮 | `false` |
+| `useAiAssistant` | 显示 AI 助手入口 | `true` |
+| `llmAdapter` / `llmKnowledge` | 提供模型适配器及自定义知识文档 | 按需传入 |
+| `llmSkill` / `llmSceneSkill` / `llmMaxRepairs` | 图元规范、画面规范及最大修正次数 | 修正默认 2 次 |
+| `codeExecution` / `codeTimeoutMs` | 自定义代码执行模式及沙箱超时 | `enabled` / `1000` 毫秒 |
 
-## 事件
+设置模型入口可使用 `#llmSettings` 或监听 `@llm-configure`。[AI 接入示例](/guide/current/ai)
 
-| 事件名         | 说明                           | 类型                              |
-| -------------- | ------------------------------ | --------------------------------- |
-| onPreviewClick | 当点击顶部工具栏预览按钮时触发 | (exportJson: IExportJson) => void |
-| onReturnClick  | 当点击顶部工具栏返回按钮时触发 | onReturnClick: () => void         |
-| onSaveClick    | 当点击顶部工具栏保存按钮时触发 | (exportJson: IExportJson) => void |
+## 预览、保存与重新编辑
 
+| 操作 | 宿主怎样接 |
+| --- | --- |
+| 点击预览 | 监听 `@on-preview-click`，用首个参数给 `MtPreview` 加载画面。若宿主设置了脚本执行策略，可从第三个参数取得策略并传给预览。 |
+| 保存画面 | 普通编辑模式下，`@on-save-click` 的首个参数是画面 JSON，宿主可将其保存到业务系统。组合编辑模式下会收到组合图元。 |
+| 再次编辑 | 读取已保存的 JSON 后，在组件实例上调用 `setImportJson(scene)`。 |
+| 返回业务页面 | 监听 `@on-return-click`，由宿主负责导航。 |
 
-## 方法
-
-| 方法名        | 说明             | 类型                                 |
-| ------------- | ---------------- | ------------------------------------ |
-| setImportJson | 设置要加载的数据 | (exportJson: IExportJson) => boolean |
-
-## 完整示例
+下面的代码假设宿主已经取得一份画面。保存后可以把同一份数据传给预览，也可以在客户需要改造设备布局时重新加载。
 
 ```vue
-<template>
-  <div class="w-1/1 h-100vh">
-    <mt-edit
-      ref="MtEditRef"
-      @on-preview-click="onPreviewClick"
-      @on-return-click="onReturnClick"
-      @on-save-click="onSaveClick"
-    ></mt-edit>
-  </div>
-</template>
 <script setup lang="ts">
-import { MtEdit } from 'maotu';
-import { onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router';
-const router = useRouter();
-const MtEditRef = ref<InstanceType<typeof MtEdit>>();
-const onPreviewClick = (exportJson: any) => {
-  console.log(exportJson, '这是要传给预览组件的数据');
-};
-const onReturnClick = () => {
-  router.go(-1);
-};
-const onSaveClick = (exportJson: any) => {
-  console.log(exportJson, '这是要保存的数据');
-};
-onMounted(() => {
-  MtEditRef.value?.setImportJson({
-    canvasCfg: {
-      width: 1920,
-      height: 1080,
-      scale: 1,
-      color: '#000000',
-      img: '',
-      guide: true,
-      adsorp: true,
-      adsorp_diff: 3,
-      transform_origin: {
-        x: 0,
-        y: 0
-      },
-      drag_offset: {
-        x: 0,
-        y: 0
-      }
-    },
-    gridCfg: {
-      enabled: false,
-      align: true,
-      size: 10
-    },
-    json: []
-  });
-});
+import { ref } from 'vue';
+import { MtEdit, type IExportJson } from 'maotu';
+
+const editor = ref<InstanceType<typeof MtEdit>>();
+const emit = defineEmits<{ save: [scene: IExportJson] }>();
+function load(scene: IExportJson) {
+  return editor.value?.setImportJson(scene);
+}
+defineExpose({ load });
 </script>
 
-<style scoped></style>
-
+<template>
+  <MtEdit ref="editor" @on-save-click="emit('save', $event)" />
+</template>
 ```
 
+[完整的编辑与预览示例](/guide/get-started-quickly/install)

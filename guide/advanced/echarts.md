@@ -1,140 +1,43 @@
-# 引用echarts
+# 为项目扩展 ECharts 图表
 
-其实和导入`vue`组件是一样的，本来不打算写了，但是有朋友问了，这里就做个简单的示例演示下。
+要在水泵旁显示过去一小时的压力，先从内置「图表」拖入趋势曲线，设置横轴 `categories` 和序列 `series`。趋势、柱状、雷达、桑基等已有对应图元，均可与设备共用一张画面。[图表类型与数据格式](/guide/current/library#图表与文字)
 
-只需要提前将图表封装好，并将需要动态改变的属性定义到`props`里即可，需要注意的是`echarts`改变宽高之后需要主动调用下`resize`方法
+## 何时需要自定义组件
 
-推荐使用`vue-echarts`这个库，然后给个`autoresize`属性就好了
+若客户已有特定主题或交互的图表，把它封装为 Vue 组件即可沿用原实现。让组件从 props 接收数据，填满图元边框，并在拖动调整尺寸时重绘。以下为使用 `vue-echarts` 的最小示例。
 
-## 安装`vue-echarts`
-
-```powershell
- pnpm install echarts vue-echarts
-```
-
-## 封装`echarts`组件
-
-我这里命名为`pie-charts`
-```vue
-<template>
-  <v-chart class="chart" :option="option" autoresize />
-</template>
-
-<script lang="ts" setup>
-import { use } from 'echarts/core';
-import { SVGRenderer } from 'echarts/renderers';
-import { PieChart } from 'echarts/charts';
-import { TitleComponent, TooltipComponent, LegendComponent } from 'echarts/components';
-import VChart, { THEME_KEY } from 'vue-echarts';
+~~~vue
+<!-- 项目文件 PressureChart.vue，需先安装 echarts 和 vue-echarts -->
+<script setup lang="ts">
 import { computed } from 'vue';
-use([SVGRenderer, PieChart, TitleComponent, TooltipComponent, LegendComponent]);
-
-const props = withDefaults(
-  defineProps<{
-    title: string;
-    seriesName: string;
-    seriesData: Array<{ name: string; value: number }>;
-  }>(),
-  {
-    title: '标题',
-    seriesName: '详情',
-    seriesData: () => []
-  }
-);
-
-const option = computed(() => {
-  return {
-    title: {
-      text: props.title,
-      left: 'center'
-    },
-    tooltip: {
-      trigger: 'item',
-      formatter: '{a} <br/>{b} : {c} ({d}%)'
-    },
-    legend: {
-      orient: 'vertical',
-      left: 'left'
-    },
-    series: [
-      {
-        name: props.seriesName,
-        type: 'pie',
-        radius: '55%',
-        center: ['50%', '60%'],
-        data: props.seriesData,
-        emphasis: {
-          itemStyle: {
-            shadowBlur: 10,
-            shadowOffsetX: 0,
-            shadowColor: 'rgba(0, 0, 0, 0.5)'
-          }
-        }
-      }
-    ]
-  };
-});
+import VChart from 'vue-echarts';
+import { use } from 'echarts/core';
+import { LineChart } from 'echarts/charts';
+import { GridComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+use([LineChart, GridComponent, CanvasRenderer]);
+const props = defineProps<{ readings: number[] }>();
+const option = computed(() => ({
+  xAxis: { type: 'category', data: props.readings.map((_, i) => String(i + 1)) },
+  yAxis: { type: 'value', name: 'MPa' },
+  series: [{ type: 'line', data: props.readings }]
+}));
 </script>
+<template><VChart :option="option" autoresize style="width: 100%; height: 100%" /></template>
+~~~
 
-<style scoped>
-.chart {
-  height: 100%;
-  width: 100%;
-}
-</style>
-```
+在应用创建后、挂载前将组件加入 Vue 注册表，再注册图元。设置 `readings` 后，预览收到新的数组即会更新图表。
 
-## 注册到`maotu`
+~~~ts
+import { leftAsideStore } from 'maotu';
+import PressureChart from './PressureChart.vue';
 
-```js
-leftAsideStore.registerConfig('测试图表', [
-  {
-    id: 'pie-charts',
-    title: 'echarts饼图',
-    type: 'vue',
-    thumbnail: '/svgs/pie-charts.svg',
-    props: {
-      title: {
-        title: '标题',
-        type: 'input',
-        val: '默认标题'
-      },
-      seriesName: {
-        title: '详情',
-        type: 'input',
-        val: '详情标题'
-      },
-      seriesData: {
-        title: '数据',
-        type: 'jsonEdit',
-        val: [
-          {
-            value: 1048,
-            name: '办公楼A'
-          },
-          {
-            value: 735,
-            name: '办公楼B'
-          },
-          {
-            value: 580,
-            name: '保安室'
-          },
-          {
-            value: 484,
-            name: '地下车库'
-          },
-          {
-            value: 300,
-            name: '食堂'
-          }
-        ]
-      }
-    }
-  }
-]);
-```
+app.component('pressure-chart', PressureChart);
+leftAsideStore.registerConfig('项目图表', [{
+  id: 'pressure-chart', title: '出水压力', type: 'vue', thumbnail: '',
+  width: 360, height: 180,
+  props: { readings: { title: '压力序列', type: 'jsonEdit', val: [0.38, 0.41, 0.47] } }
+}]);
+~~~
 
-此时一个图表的图形库便创建完毕了
-
-![](/advanced/echarts.png)
+![自定义图表注册后可以像普通图元一样拖入画布、调整尺寸](/advanced/echarts.png)

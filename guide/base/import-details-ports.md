@@ -1,75 +1,36 @@
-# 自定义吸附点位置
+# 把管道接到真实的设备管口
 
-如果在配置图元属性时不设置图元的`ports`属性，`maotu`会默认给图元增加四个吸附锚点，分别在四条边的的中点，例如下面这样
+默认情况下，MaoTu 在图元的上、下、左、右边中点提供四个锚点。遇到偏心安装的管口，应按实际位置声明 `ports`。设置了自定义列表后，设备会使用这组端口；所有需要连接的位置都应列入。
 
-![](/base/import-details-ports.png)
+## 在宽度 80% 处留出进、出口
 
-但是像上面的图形我们可能只需要两个吸附锚点，而且锚点位置也不是居中的，此时便可以使用`ports`属性进行自定义锚点配置
+假设设备宽 200 px，进水口在上边距左 160 px 处，出水口位于它的正下方。两个端口都用 80% 的横向偏移，设备拉宽后仍能正对管口。
 
-例如这样
+~~~ts
+import type { IDoneJsonPort } from 'maotu';
 
-```js{14-43}
+const ports: IDoneJsonPort[] = [
   {
-    id: 'demo-custom-port',
-    title: '演示自定义锚点-隔离开关',
-    type: 'svg',
-    thumbnail: 'data:image/svg+xml;utf8,' + encodeURIComponent(demo_custom_port),
-    svg: demo_custom_port,
-    props: {
-      stroke: {
-        type: 'color',
-        val: '#00ff00',
-        title: '边框色'
-      }
-    },
-    ports: [
-      {
-        type: 't1',
-        position: 'leftTop',
-        offset: {
-          x: {
-            value: 80,
-            unit: '%'
-          },
-          y: {
-            value: 0,
-            unit: '%'
-          }
-        }
-      },
-      {
-        type: 'b1',
-        position: 'leftBottom',
-        offset: {
-          x: {
-            value: 80,
-            unit: '%'
-          },
-          y: {
-            value: 0,
-            unit: '%'
-          }
-        }
-      }
-    ]
+    type: 'inlet', position: 'leftTop',
+    offset: { x: { value: 80, unit: '%' }, y: { value: 0, unit: '%' } }
+  },
+  {
+    type: 'outlet', position: 'leftBottom',
+    offset: { x: { value: 80, unit: '%' }, y: { value: 0, unit: '%' } }
   }
-```
-自定义吸附锚点位置后效果如下图所示
+];
+~~~
 
-![](/base/import-details-ports2.png)
+把 `ports` 加在设备定义上，与 `props` 同级。端口的 `type` 在同一设备内唯一，系统端口名 `tc`、`bc`、`lc`、`rc` 已预留。`position` 支持 `leftTop`、`leftBottom` 和 `rightTop`；距离也可用 `px` 表示。
 
-## 属性说明
+![锚点坐标示意图：设备宽 200 px，进水口与出水口均距左侧 160 px](/library/ports-80.svg)
 
-| 属性名 | 属性解释                     | 是否必填 | 备注           |
-| ------ | ---------------------------- | -------- | -------------- |
-| type     | 类型标识 必须唯一        | 是       | 禁止使用`tc`、`lc`、`bc`、`rc`这些系统占用类型 |
-| position  | 锚点位置计算相对于哪个点 | 是       | 可选的值有leftTop、leftBottom、rightTop |
+## 从当前图库找一台真实设备
 
-### offset说明
+![当前编辑器中的石英砂滤罐可见左上进水口、右下出水口和底部反洗口的连接圆点](/library/custom-ports.png)
 
-需分别设置x轴和y轴的偏移量
+*这是「水处理设备」的石英砂滤罐：进水口位于左边约四分之一高度，出水口在右边约四分之三高度，底部中央是反洗口。与上面的坐标示意一样，每个圆点都由对应设备的端口定义定位。*
 
-| 属性名 | 属性解释                     | 是否必填 | 备注           |
-| ------ | ---------------------------- | -------- | -------------- |
-| value     | 偏移量的值，数字类型       | 是       | 当unit为`%`时代表百分比，当unit为`px`时代表固定像素 |
-| unit  | 偏移单位 | 是       | 可选的值有`%`、`px` |
+## 用拖动验证连接
+
+将新定义的设备拖入画布，把自由连线的端点吸附到上方进水口，再把设备向右移动。端点应跟着设备移动。将图元宽度改为 300 px，上端口应位于距左 240 px 处。端口偏离图形时，应同时核对 SVG 的 `viewBox` 是否包含多余留白。[连线与管道](/guide/current/runtime#连线与管道)

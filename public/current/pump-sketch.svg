@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+ <defs><pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#cad5cd" stroke-width=".8"/></pattern></defs>
+ <rect width="960" height="480" fill="#f7f4e8"/><rect width="960" height="480" fill="url(#paper)"/>
+ <g font-family="Microsoft YaHei,sans-serif" fill="#284751">
+ <text x="48" y="63" font-size="29" font-weight="bold">供水泵站 · 双泵供水</text><text x="750" y="60" font-size="16">工艺草图　/　01</text>
+ <path d="M46 80L911 77" stroke="#456275" stroke-width="2"/>
+ <g fill="none" stroke="#325e71" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M74 178Q118 154 182 178L184 306Q135 325 72 305Z M74 178Q126 198 182 178 M76 245Q96 236 124 244T181 243"/>
+ <path d="M184 242L290 242 291 170 422 170M290 242L288 315 420 315M485 169L611 170 611 244 735 244M485 316L610 316 611 244"/>
+ <circle cx="452" cy="170" r="31"/><circle cx="452" cy="315" r="31"/>
+ <path d="M438 150L473 170 438 190Z M438 295L473 315 438 335Z M418 214L436 196H467L482 214Z M418 360L436 341H467L482 360Z"/>
+ <path d="M735 226L782 259 782 226 736 260Z M759 243L758 212M744 210L774 210 M784 244L879 244 M864 234L879 244 864 254"/>
+ </g>
+ <g font-size="18"><text x="66" y="356">TK-01 清水池</text><text x="389" y="132">P-01 工作泵</text><text x="390" y="392">P-02 备用泵</text><text x="697" y="295">XV-01 出水阀</text></g>
+ <path d="M48 417L906 420" stroke="#8a9d94" stroke-dasharray="6 5"/>
+ <text x="49" y="451" font-size="16">注记　｜　主路运行，备用支路满管静止；箭头表示出水方向。</text></g>
+</svg>

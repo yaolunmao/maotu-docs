@@ -17,7 +17,27 @@ const router = createRouter({
     {
       name: 'demo',
       path: '/demo',
-      component: () => import('../views/demo/index.vue')
+      component: Index
+    },
+    {
+      name: 'datasource',
+      path: '/datasource',
+      component: () => import('../views/demo/data-source.vue')
+    },
+    {
+      name: 'fit-preview',
+      path: '/fit-preview',
+      component: () => import('../views/demo/fit-preview.vue')
+    },
+    {
+      name: 'realtime-test',
+      path: '/realtime-test',
+      component: () => import('../views/demo/realtime-test.vue')
+    },
+    {
+      name: 'scada',
+      path: '/scada',
+      component: () => import('../views/demo/scada.vue')
     },
     {
       name: 'preview',
@@ -70,6 +90,13 @@ const router = createRouter({
       component: () => import('../views/demo/bind-device/preview.vue')
     }
   ]
+})
+
+// 进入编辑器或示例前注册这些画面所需的设备，首页按需加载。
+router.beforeEach(async (to) => {
+  if (to.name !== 'home' && to.name !== 'demo') {
+    await import('../components/test/register-devices')
+  }
 })
 
 export default router

@@ -1,60 +1,39 @@
-# 回调外部项目函数
-`mt-preview`提供`onEventCallBack`事件，可以接收图像主动触发事件传递过来的参数，例如我们想点击一个图像去打开插件外部项目中的一个弹框，就可以按照如下步骤去实现
+# 点击设备，打开业务系统的详情
 
-1. 首先在引用`mt-preview`的页面上注册回调函数
-```vue
-<template>
-  <div>
-    <mt-preview ref="MtPreviewRef" @on-event-call-back="onEventCallBack"></mt-preview>
-    <el-dialog title="弹框测试" v-model="dialog_visible" width="50%">
-      <div>图元的id是{{ pel_item.id }}</div>
-      <div>图元的坐标是{{ pel_item.binfo.left }},{{ pel_item.binfo.top }}</div>
-      <button @click="testAddX">x轴坐标加1</button>
-    </el-dialog>
-  </div>
-</template>
+组态画面负责告诉宿主“点了哪台设备”。设备详情、工单和权限检查可以继续使用业务系统已有的页面。
+
+## 由图元发出回调
+
+选中图元，新增单击事件，行为选「自定义代码」。把下面一行放入代码栏。
+
+~~~js
+$mtEventCallBack('open-device', $item_info.id)
+~~~
+
+![图元的单击事件可配置为向宿主传回参数](/advanced/event-callback1.png)
+
+## 在预览宿主接收
+
+~~~vue
 <script setup lang="ts">
-import { MtPreview } from '@/export';
-import { onMounted, ref } from 'vue';
-import { ElMessage, ElDialog } from 'element-plus';
-const MtPreviewRef = ref<InstanceType<typeof MtPreview>>();
-const pel_item = ref();
-const dialog_visible = ref(false);
-const onEventCallBack = (type: string, item: any) => {
-  if (type == 'test-dialog') {
-    pel_item.value = item;
-    dialog_visible.value = true;
-  }
-};
-const testAddX = () => {
-  pel_item.value.binfo.x += 1;
-  MtPreviewRef.value
-    ?.setItemAttrByID(pel_item.value.id, 'binfo.left', pel_item.value.binfo.left + 1)
-    .then((res) => {
-      console.log(res);
-    });
-};
-onMounted(() => {
-  MtPreviewRef.value?.setImportJson(JSON.parse(sessionStorage.getItem('exportJson') as any));
-});
+import { ref } from 'vue';
+import { MtPreview, type IExportJson } from 'maotu';
+defineProps<{ scene: IExportJson }>();
+const selectedId = ref('');
+
+function onCallback(type: string, id: unknown) {
+  if (type === 'open-device' && typeof id === 'string') selectedId.value = id;
+}
 </script>
-```
 
-2. 选中一个图形，添加一个自定义事件代码事件
-   ![](/advanced/event-callback.png)
+<template>
+  <div style="height: 70vh">
+    <MtPreview :export-json="scene" code-execution="sandbox" @on-event-call-back="onCallback" />
+  </div>
+  <aside v-if="selectedId">已选设备 {{ selectedId }}</aside>
+</template>
+~~~
 
-3. 编写如下代码
+第一个参数是事件名，后续参数由图元调用时传入。本例传的是 ID，也可以在宿主据此查设备台账。沙箱支持这个回调；禁用自定义代码时，这段脚本会跳过。
 
-   ```js
-   $mtEventCallBack('test-dialog',$item_info)
-   ```
-   ![](/advanced/event-callback1.png)
-
-4. 然后进入到预览页点击图形即可触发外部事件
-    ![](/advanced/event-callback2.png)
-    
-:::tip
-onEventCallBack的类型是`(type: string, item_id: string, ...args: any[]) =>void`，这意味着您可以传递无限个参数
-:::
-
-[在线预览](http://mt-edit.yaolm.top/event-callback)
+若想直接在画面里进行故障演练、消警复位或手控接管，可以给设备配置内置「设备操控面板」，宿主监听 `@device-control` 接收操作事件。[设备操控与调试](/guide/current/runtime)

@@ -1,47 +1,36 @@
-# 默认执行事件
+# 让每台设备自带点击操作
 
-当我们想让某一图元自带一些可执行事件，而不需要每个图元都去事件里手动配置一遍时，可以在注册的图元的时候给图元的配置增加默认事件
+如果设计人员创建的每台泵都要有相同的操作入口，可以在图库定义加一条默认事件。设备拖到画面上，就会带着这条配置。
 
-## 配置案例
+## 先在画面里试一次
 
-```js
-leftAsideStore.registerConfig('开发测试用', [
-  {
-    id: 'demo',
-    title: '演示svg文件',
-    type: 'svg',
-    thumbnail: '/svgs/demo.svg',
-    svg: demo,
-    props: {
-      fill: {
-        type: 'color',
-        val: '#FF0000',
-        title: '填充色'
-      }
-    },
-    events: [
-      {
-        id: '给个随机数',
-        type: 'click',
-        action: 'customCode',
-        change_attr: [],
-        custom_code: '$mtElMessage.success($item_info.id)',
-        trigger_rule: {
-          value: null
-        }
-      }
-    ]
-  }
-]);
-```
+选中一台泵，在右侧「事件」添加单击事件，行为选「设备操控面板」。打开预览，点击这台泵，检查面板里能否看到它自己的状态和可调参数。
 
-## 属性说明
+![当前编辑器的设备事件面板](/library/device-event.png)
 
-| 属性名 | 属性解释                     | 是否必填 | 备注           |
-| ------ | ---------------------------- | -------- | -------------- |
-| id     | 事件的标识 值必须唯一        | 是       |  |
-| type  | 事件类型 | 是       | 可选的值有click、dblclick、mouseover、mouseout |
-| action | 事件行为                   | 是       | 可选的值有changeAttr和customCode。changeAttr为属性更改，customCode为自定义代码 |
-| change_attr | 当action为changeAttr时会读取此配置 | 是 | 一般注册时用不到，如果有特殊需求可以在编辑器页面绘制一个图元并且配置好其事件，在导出json里面查看 |
-| custom_code | 当action为customCode时会读取此配置 | 是 | 里面写js代码即可 |
-| trigger_rule | 触发规则 | 是 | 一般注册时用不到，如果有特殊需求可以在编辑器页面绘制一个图元并且配置好其事件，在导出json里面查看 |
+## 让新拖入的设备沿用这个行为
+
+把下列 `events` 作为字段写入泵的图元定义，随定义一起传给 `registerConfig`。新建第二台泵，在预览中点它，检查操作对象是否已切换为第二台设备。
+
+~~~ts
+import type { IDoneJsonEventList } from 'maotu';
+
+const events: IDoneJsonEventList[] = [{
+  id: 'open-pump-control',
+  type: 'click',
+  action: 'deviceControl',
+  change_attr: [],
+  custom_code: '',
+  event_flow_ids: [],
+  trigger_rule: {}
+}];
+~~~
+
+| 想实现的效果 | 编辑器中的行为 | 配置值 |
+| --- | --- | --- |
+| 打开设备面板、调参或消警 | 设备操控面板 | `deviceControl` |
+| 切换另一图元的某个属性值 | 属性更改 | `changeAttr` |
+| 按条件串联多个动作 | 调用流程 | `eventFlow` |
+| 做自定义计算或发出宿主回调 | 自定义代码 | `customCode` |
+
+在预览里监听 `@device-control`，宿主就能接到面板发出的操作事件。要驱动现场设备，由业务系统负责将操作转换成授权的控制命令。[设备面板与工况验证](/guide/current/runtime) · [画面级事件](/guide/definition/global-events)

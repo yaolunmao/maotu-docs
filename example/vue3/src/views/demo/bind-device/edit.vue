@@ -141,6 +141,8 @@ onMounted(() => {
                         id: 'hD6cB0nFVE',
                         pel_id: 'demo-vXAAncMXWl',
                         bind_id: 'abc',
+                        bind_name: '设备运行状态',
+                        bind_mapping: [],
                         bind_attr: 'props.fill.val',
                         triggers: [
                             {

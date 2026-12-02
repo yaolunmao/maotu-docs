@@ -1,0 +1,6 @@
+{
+  "normal": "正常供水",
+  "pump-trip": "泵跳闸",
+  "low-level": "低液位",
+  "overpressure": "管网超压"
+}

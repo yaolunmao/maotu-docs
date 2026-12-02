@@ -157,6 +157,7 @@ onMounted(() => {
                     }
                 ],
                 "custom_code": "",
+                "event_flow_ids": [],
                 "trigger_rule": {
                     "trigger_id": "a-effect-b-bSKckawcxg",
                     "operator": "=",
@@ -179,6 +180,7 @@ onMounted(() => {
                     }
                 ],
                 "custom_code": "",
+                "event_flow_ids": [],
                 "trigger_rule": {
                     "trigger_id": "a-effect-b-bSKckawcxg",
                     "operator": "=",

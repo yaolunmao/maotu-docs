@@ -1,127 +1,49 @@
-# 导入`vue`组件
+# 把 Vue 业务组件放进图库
 
-> 首先我们需要一个`vue`组件，建议您使用以下`vue`组件，以便更好地契合本文档
+已有设备详情按钮、读数卡或趋势组件时，给它声明可编辑的属性，就能复用到多张画面。假设要把一个「查看设备」按钮交给设计人员，允许他们在画布上改按钮文字。
 
-## 示例`vue`组件
+## 准备组件
 
-```vue
-<template>
-  <div style="width: 100%; height: 100%">
-    <button class="my-button" style="width: 100%; height: 100%">{{ props.text }}</button>
-  </div>
-</template>
-<script setup>
-const props = defineProps({
-  text: String,
-  bgColor: String,
-  fontFamily: String
-});
+新建 `PlantButton.vue`。组件接收 `text` 字符串，用父容器大小确定自身尺寸。
+
+~~~vue
+<script setup lang="ts">
+defineProps<{ text: string }>();
 </script>
-<style scoped>
-.my-button {
-  background-color: v-bind('props.bgColor');
-  font-family: v-bind('props.fontFamily');
-}
-</style>
 
-```
+<template>
+  <button type="button" style="width:100%;height:100%">{{ text }}</button>
+</template>
+~~~
 
+## 在宿主和图库中注册
 
-将以上`vue`代码片段另存为`my-button.vue`，放到您项目的`src/components`目录下
+在 `main.ts` 挂载应用前注册组件，再把同名 ID 的定义加入图库。以下示例用一个内联图标作为图库缩略图。
 
-## 将`vue`组件注册到`mt-edit`
+~~~ts
+import { createApp } from 'vue';
+import { leftAsideStore } from 'maotu';
+import App from './App.vue';
+import PlantButton from './PlantButton.vue';
 
-首先要将`vue`组件注册一下，您可以使用以下两种方式注册
-
-### 方式一：在main.ts里面注册
-
-```js
-import MyButton from '/src/components/my-button.vue';
 const app = createApp(App);
-app.component('my-button', MyButton);
+app.component('plant-button', PlantButton);
+const icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 32"><rect x="2" y="4" width="76" height="24" rx="5" fill="#16776d"/></svg>';
+leftAsideStore.registerConfig('业务组件', [{
+  id: 'plant-button', title: '设备详情按钮', type: 'vue',
+  thumbnail: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(icon),
+  width: 120, height: 40,
+  props: { text: { title: '按钮文字', type: 'input', val: '查看设备' } }
+}]);
 app.mount('#app');
-```
-### 方式二：在引用`mt-edit`的页面里注册
-```js
-import MyButton from '../../src/components/my-button.vue';
-const instance = getCurrentInstance();
-instance?.appContext.app.component('my-button', MyButton);
-```
-::: warning
-请注意，您无法使用这种局部注册的方式导入`vue`组件
+~~~
 
-```js
-export default {
-  components: {
-    ComponentA: ComponentA
-  }
-  // ...
-}
-```
+![当前编辑器选中 Vue 按钮，右侧显示组件属性和文本输入](/library/vue-button.png)
 
-这是由于`vue`本身的限制，**局部注册的组件在后代组件中并不可用**
+*这是演示库的「我的按钮」。自定义按钮的文字同样由宿主组件接收，右侧字段名来自注册时填写的属性标题。*
 
-详情请查看https://cn.vuejs.org/guide/components/registration.html#component-registration
+## 检查属性能否传进组件
 
-:::
+在「业务组件」搜索“设备详情按钮”，拖入画布，把「按钮文字」改成“查看水泵”。画布和预览都应出现新文字。某个实例上的修改只影响该实例。若要在预览里点击按钮后打开业务台账，继续[将点击事件交给宿主](/guide/advanced/outter-callback)。
 
-我这里使用第二种方式作为演示
-
-```vue
-<template>
-    <div style="width: 100%;height: 100vh;">
-        <mt-edit></mt-edit>
-    </div>
-</template>
-<script setup>
-import { MtEdit, leftAsideStore } from 'maotu';
-import { getCurrentInstance } from 'vue';
-import 'maotu/dist/style.css';
-import MyButton from '../../src/components/my-button.vue';
-const instance = getCurrentInstance();
-instance?.appContext.app.component('my-button', MyButton);
-
-leftAsideStore.registerConfig('vue组件', [
-    {
-        id: 'my-button',
-        title: '我的按钮',
-        type: 'vue',
-        thumbnail: '/base/my-button.svg',//缩略图请自己指定一个 图片还是svg都可以
-        props: {
-            text: {
-                type: 'input',
-                val: '按钮',
-                title: '文本'
-            },
-            bgColor: {
-                type: 'color',
-                val: '#44B6E7',
-                title: '背景色'
-            },
-            fontFamily: {
-                title: '字体',
-                type: 'select',
-                val: '黑体',
-                options: [
-                    {
-                        value: '黑体',
-                        label: '黑体'
-                    },
-                    {
-                        value: '宋体',
-                        label: '宋体'
-                    }
-                ]
-            }
-        }
-    }
-]);
-</script>
-```
-然后我们会发现左侧图形库已经有了我们刚刚导入的`vue`组件
-![](/base/import-vue.png)
-- [在线体验](/demo/base/import-vue.md)
-- [本页源码](https://github.com/yaolunmao/maotu-docs/blob/main/demo/base/import-vue.vue)
-
-
-有关于`registerConfig`函数的各项参数说明，请查看[导入细节](/guide/base/import-details.md)
+如果编辑器和预览分属两个应用，两边都要注册 `plant-button` 及图库定义。画面 JSON 保存组件标识和配置，组件代码由宿主提供。

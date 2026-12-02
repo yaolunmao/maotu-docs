@@ -1,65 +1,23 @@
-# http节点
+# 用 HTTP 节点按需查询业务数据
 
-可以通过此节点发起`http`请求
+值班人员点“刷新”时查询一次设备详情，可以在单击流程里放一个 HTTP 节点。若目标是每秒刷新压力等测点，可以直接在画面配置 HTTP 轮询数据源。[持续采集与消息映射](/guide/current/data)
 
-::: warning 注意
+## 配置请求和输出
 
-`maotu`是以插件形式嵌入到您的项目里的
+1. 在流程中添加 HTTP 节点，设置 URL、请求方法、请求头和参数。参数可用固定值或前序节点输出。
+2. 后续节点可引用此 HTTP 节点的 `$res` 输出。若宿主的请求拦截器只返回业务数据，后续节点应按拦截器返回的结构取值。
+3. 在预览中触发一次成功和一次失败请求。失败会报告该节点，并停止这个分支的后续处理。
 
-但通常情况下您的项目都会有`权限校验`、`登录验证`等，还有像是通用的响应拦截，比如说`401`为`登录过期`，`403`为`没有权限`等
+## 复用项目的请求实例
 
-这些处理如果都在`maotu`里面配置会很繁琐
+已有项目通常已经处理登录、超时和业务错误。可以在包含 `MtPreview` 的父组件中注入已有的 Axios 实例，使流程与其他页面共用请求配置。
 
-所以`maotu`允许您将`您项目`封装的`request`依赖注入到`maotu`里
-
-:::
-
-## 注入自定义request
-
-在引用`mt-preview`的页面使用以下代码注入即可
-
-```vue
-provide('mt-request', request);
-```
-注入之后，`maotu`的`http节点`的请求都由您项目的`request`发出
-
-若您不进行注入，`maotu`将使用默认的`request`发起请求
-
-通常一个`request`的封装类似如下代码：
-
-```ts
+~~~ts
+import { provide } from 'vue';
 import axios from 'axios';
-const service = axios.create({
-  baseURL: '/',
-  timeout: 30000
-});
 
-//拦截器
-service.interceptors.request.use(
-  (config) => {
-    return config;
-  },
-  (error) => {
-    Promise.reject(error);
-  }
-);
+const request = axios.create({ baseURL: '/api', timeout: 10000 });
+provide('mt-request', request);
+~~~
 
-// 响应拦截器
-service.interceptors.response.use(
-  (res): any => {
-    // 未设置状态码则默认成功状态
-    const code = res.data.code || 200;
-    if (code === 401) {
-      console.log('登录信息过期');
-    } else {
-      return Promise.resolve(res.data);
-    }
-  },
-  (error) => {
-    console.log('err' + error);
-    return Promise.reject(error);
-  }
-);
-export default service;
-
-```
+未注入时使用内置请求实例。涉及业务鉴权的操作仍由服务端校验；脚本执行模式与声明式 HTTP 节点分别配置。
