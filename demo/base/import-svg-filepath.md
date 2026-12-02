@@ -2,6 +2,7 @@
 layout: false 
 ---
 <script setup>
-import ImportSvgFilepath from './import-svg-filepath.vue'
+import { defineClientComponent } from 'vitepress'
+const ImportSvgFilepath = defineClientComponent(() => import('./import-svg-filepath.vue'))
 </script>
 <import-svg-filepath></import-svg-filepath>

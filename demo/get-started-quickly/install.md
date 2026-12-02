@@ -2,6 +2,7 @@
 layout: false 
 ---
 <script setup>
-import Install from './install.vue'
+import { defineClientComponent } from 'vitepress'
+const Install = defineClientComponent(() => import('./install.vue'))
 </script>
 <install></install>

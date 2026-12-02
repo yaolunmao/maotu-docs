@@ -2,6 +2,7 @@
 layout: false 
 ---
 <script setup>
-import ImportSvgStr from './import-svg-str.vue'
+import { defineClientComponent } from 'vitepress'
+const ImportSvgStr = defineClientComponent(() => import('./import-svg-str.vue'))
 </script>
 <import-svg-str></import-svg-str>
